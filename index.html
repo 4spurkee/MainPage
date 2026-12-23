@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firefox — Home</title>
+
+<style>
+:root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --text: #292929;
+    --muted: #929292;
+    --accent: #d94b58;
+    --border: #eeeeee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(
+        circle,
+        rgba(217, 75, 88, 0.07),
+        transparent 70%
+    );
+    top: -300px;
+    right: -150px;
+    pointer-events: none;
+}
+
+.container {
+    width: min(620px, 90%);
+    text-align: center;
+    animation: appear .8s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 48px;
+}
+
+.logo-mark {
+    width: 49px;
+    height: 49px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #ffb44b, #f16b46 48%, #d63868);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 29px;
+    font-weight: 800;
+    box-shadow: 0 5px 20px #e66b5330;
+}
+
+.logo-name {
+    font-size: 30px;
+    font-weight: 650;
+    letter-spacing: -1.5px;
+}
+
+.clock {
+    font-size: clamp(52px, 10vw, 76px);
+    font-weight: 650;
+    letter-spacing: -4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.date {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+.search {
+    margin: 42px auto 38px;
+    height: 58px;
+    max-width: 540px;
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 0 19px;
+    box-shadow: 0 5px 25px #00000006;
+    transition: .2s;
+}
+
+.search:focus-within {
+    border-color: #e5a0a6;
+    box-shadow: 0 5px 25px #d94b5814;
+}
+
+.search span {
+    color: var(--muted);
+    font-size: 20px;
+    margin-right: 13px;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: var(--text);
+    font-family: inherit;
+}
+
+.search input::placeholder {
+    color: #b5b5b5;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+.link {
+    width: 83px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.link:hover {
+    transform: translateY(-4px);
+}
+
+.link-icon {
+    width: 53px;
+    height: 53px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    transition: .2s;
+}
+
+.link:hover .link-icon {
+    border-color: #e5a0a6;
+    box-shadow: 0 5px 16px #d94b5814;
+}
+
+.footer {
+    margin-top: 75px;
+    color: #b0b0b0;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+    <div class="logo">
+        <div class="logo-mark">f</div>
+        <div class="logo-name">Firefox</div>
+    </div>
+
+    <div class="clock" id="clock">00:00</div>
+    <div class="date" id="date"></div>
+
+    <form class="search" action="https://www.google.com/search">
+        <span>⌕</span>
+        <input
+            name="q"
+            type="search"
+            placeholder="Search the web..."
+            autocomplete="off"
+            autofocus
+        >
+    </form>
+
+    <div class="links">
+        <a class="link" href="https://youtube.com">
+            <div class="link-icon">▶</div>
+            YouTube
+        </a>
+
+        <a class="link" href="https://discord.com/app">
+            <div class="link-icon">◈</div>
+            Discord
+        </a>
+
+        <a class="link" href="https://github.com">
+            <div class="link-icon">⌘</div>
+            GitHub
+        </a>
+
+        <a class="link" href="https://reddit.com">
+            <div class="link-icon">◉</div>
+            Reddit
+        </a>
+
+        <a class="link" href="https://wikipedia.org">
+            <div class="link-icon">W</div>
+            Wikipedia
+        </a>
+    </div>
+
+    <div class="footer">
+        A LITTLE SPACE ON THE INTERNET.
+    </div>
+
+</main>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
