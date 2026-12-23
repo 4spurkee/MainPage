@@ -10,9 +10,10 @@
 @font-face {
     font-family: "Anurati";
     src: url("./anurati-regular.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
 }
-
-
 
 * {
     box-sizing: border-box;
@@ -37,19 +38,19 @@ body {
 }
 
 .clock {
-    font-family: "Anurati" !important;
+    font-family: "Anurati", sans-serif;
     font-size: clamp(65px, 12vw, 105px);
     font-weight: normal;
     letter-spacing: 5px;
     color: #252525;
-    font-variant-numeric: tabular-nums;
 }
 
 .date {
-    margin-top: 18px;
+    font-family: "Anurati", sans-serif;
+    margin-top: 22px;
+    font-size: 19px;
+    letter-spacing: 2px;
     color: #888;
-    font-size: 14px;
-    letter-spacing: .3px;
 }
 
 .search {
@@ -77,7 +78,7 @@ body {
     background: transparent;
     color: #292929;
     font-size: 15px;
-    font-family: inherit;
+    font-family: "Segoe UI", sans-serif;
 }
 
 .search input::placeholder {
@@ -88,17 +89,25 @@ body {
     .clock {
         letter-spacing: 2px;
     }
+
+    .date {
+        font-size: 15px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <main class="container">
 
     <div class="clock" id="clock">00:00</div>
     <div class="date" id="date"></div>
 
-    <form class="search" action="https://duckduckgo.com/" method="GET">
+    <form class="search"
+          action="https://duckduckgo.com/"
+          method="GET">
+
         <input
             type="search"
             name="q"
@@ -106,6 +115,7 @@ body {
             autocomplete="off"
             autofocus
         >
+
     </form>
 
 </main>
@@ -131,5 +141,6 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 </script>
+
 </body>
 </html>
