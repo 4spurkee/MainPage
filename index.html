@@ -136,12 +136,15 @@ function updateClock() {
             minute: "2-digit"
         });
 
-    document.getElementById("date").textContent =
-        now.toLocaleDateString("en-GB", {
-            weekday: "long",
-            day: "numeric",
-            month: "long"
-        });
+   document.getElementById("date").textContent =
+    now.toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+    }).replace(
+        /[a-zA-Z]+/g,
+        word => word.toUpperCase()
+    );
 }
 
 updateClock();
